@@ -28,11 +28,18 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Install Android SDK 37
+      - name: Install Android SDK 36
         run: sdkmanager "platforms;android-36"
 
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Verify Godot native libraries in APK
+        run: |
+          APK=$(find app/build/outputs/apk/debug -name '*.apk' -print -quit)
+          test -n "$APK"
+          echo "Checking: $APK"
+          unzip -l "$APK" | grep 'libgodot_android.so'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
