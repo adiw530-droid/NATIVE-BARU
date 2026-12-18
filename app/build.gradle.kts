@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.pblabs.nativebaru"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.pblabs.nativebaru"
