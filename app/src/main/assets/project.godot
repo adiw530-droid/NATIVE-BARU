@@ -1,0 +1,15 @@
+config_version=5
+
+[application]
+config/name="PBLabs Godot Test"
+run/main_scene="res://Main.tscn"
+config/use_hidden_project_data_directory=false
+
+[display]
+window/size/viewport_width=720
+window/size/viewport_height=1280
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+environment/defaults/default_clear_color=Color(0.08, 0.10, 0.14, 1)

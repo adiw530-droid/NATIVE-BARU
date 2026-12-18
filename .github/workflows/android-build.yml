@@ -34,12 +34,17 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
-      - name: Verify Godot native libraries in APK
+      - name: Verify Godot engine and project files in APK
         run: |
           APK=$(find app/build/outputs/apk/debug -name '*.apk' -print -quit)
           test -n "$APK"
           echo "Checking: $APK"
-          unzip -l "$APK" | grep 'libgodot_android.so'
+
+          unzip -Z1 "$APK" | grep -E 'lib/arm64-v8a/libgodot_android.so$'
+
+          for FILE in project.godot Main.tscn Main.gd; do
+            unzip -Z1 "$APK" | grep -Fx "assets/$FILE"
+          done
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
